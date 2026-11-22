@@ -680,9 +680,7 @@ var pageKey = '';
 function pageIn(app) {
   var key = gameOf() + ' ' + ui.section + ' ' + (ui.section === 'chars' ? ui.step : '');
   if (key === pageKey) return;
-  var first = !pageKey;
   pageKey = key;
-  if (first) return;
   app.classList.remove('page-in');
   void app.offsetWidth; // start the animation again
   app.classList.add('page-in');
@@ -690,7 +688,7 @@ function pageIn(app) {
   clearTimeout(pageIn.t);
   pageIn.t = setTimeout(function () {
     app.classList.remove('page-in');
-  }, 260);
+  }, 500);
   // the search page: ready to type
   if (ui.section === 'search')
     setTimeout(function () {
