@@ -3,10 +3,15 @@
 // page then offers "Update now" (js/boot.js), which switches to it and reloads. Until then the old copy keeps
 // serving, so the page never mixes files from two versions.
 // Bump VERSION whenever any file changes, or the change never reaches installed apps.
-var VERSION = 'cf-160';
+var VERSION = 'cf-161';
 // The big Pathfinder and Starfinder rules files (data/pf2, data/sf2: about 20 MB) are kept in their own copy, so an
 // app update doesn't download them again. Bump DATA only when those files change (tools/pf2-build.py, sf2-build.py).
 var DATA = 'cf-data-1';
+// each cache opened once while the worker runs (the app asks for ~80 files when it opens)
+var opened = {};
+function openCache(name) {
+  return (opened[name] = opened[name] || caches.open(name));
+}
 function isData(url) {
   return /\/data\/(pf2|sf2)\//.test(new URL(url).pathname);
 }
@@ -323,7 +328,7 @@ self.addEventListener('fetch', function (e) {
   // the copy first (the page itself for any address of the app); what isn't there yet is fetched and kept
   var key = req.mode === 'navigate' ? 'index.html' : req;
   e.respondWith(
-    caches.open(isData(req.url) ? DATA : VERSION).then(function (c) {
+    openCache(isData(req.url) ? DATA : VERSION).then(function (c) {
       return c.match(key, { ignoreSearch: true }).then(function (hit) {
         if (hit) return hit;
         return fetch(req).then(
