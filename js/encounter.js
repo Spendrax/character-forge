@@ -935,10 +935,12 @@
                     .join('') +
                   '</div>'
                 : '<span></span><span></span>') +
+              root.CondTimers.html(c, E.condFor === c.k, esc, btn) +
               '</div>'
             );
           })
           .join('') +
+        (E.condMsg ? '<p class="rest-msg">' + esc(E.condMsg) + '</p>' : '') +
         '</div>'
       );
     }
@@ -1152,10 +1154,35 @@
           run.turn = 0;
           run.round++;
         }
+        // the new fighter's timed conditions count down (js/cond-timers.js)
+        var c = run.list[run.turn],
+          ended = c ? root.CondTimers.tick(c) : [];
+        E.condMsg = ended.length ? ended.join(', ') + ' ended on ' + c.n + '.' : '';
+        pushTurn();
+      },
+      encCondOpen: function (v) {
+        E.condFor = v;
+      },
+      encCondAdd: function (v) {
+        var c = store.encRun.list.filter(function (x) {
+            return x.k === v;
+          })[0],
+          n = document.getElementById('cond-n-' + v),
+          r = document.getElementById('cond-r-' + v);
+        if (c && n) root.CondTimers.add(c, n.value, r && r.value);
+        E.condFor = '';
+        pushTurn();
+      },
+      encCondRm: function (v, el) {
+        var c = store.encRun.list.filter(function (x) {
+          return x.k === v;
+        })[0];
+        if (c) root.CondTimers.remove(c, el.getAttribute('data-i'));
         pushTurn();
       },
       encStop: function () {
         store.encRun = null;
+        E.condMsg = '';
         E.askLoot = true;
         pushTurn();
       },

@@ -311,6 +311,7 @@
               (x.pc ? ' pc' : '') +
               '">' +
               esc(x.n) +
+              (x.c ? ' <small class="tbl-cond">(' + esc(x.c) + ')</small>' : '') +
               '</span>'
             );
           })

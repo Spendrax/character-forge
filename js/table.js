@@ -867,7 +867,11 @@
                 round: run.round,
                 turn: (run.list[run.turn] || {}).n || '',
                 order: run.list.map(function (x) {
-                  return { n: x.n, pc: !!x.pc };
+                  // conditions show on the players' phones too: "Poisoned 3" (rounds left)
+                  var c = (x.conds || []).map(function (k) {
+                    return k.n + (k.r ? ' ' + k.r : '');
+                  });
+                  return c.length ? { n: x.n, pc: !!x.pc, c: c.join(', ') } : { n: x.n, pc: !!x.pc };
                 }),
                 ti: run.turn
               }

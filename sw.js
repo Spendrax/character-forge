@@ -3,7 +3,7 @@
 // page then offers "Update now" (js/boot.js), which switches to it and reloads. Until then the old copy keeps
 // serving, so the page never mixes files from two versions.
 // Bump VERSION whenever any file changes, or the change never reaches installed apps.
-var VERSION = 'cf-154';
+var VERSION = 'cf-155';
 // The big Pathfinder and Starfinder rules files (data/pf2, data/sf2: about 20 MB) are kept in their own copy, so an
 // app update doesn't download them again. Bump DATA only when those files change (tools/pf2-build.py, sf2-build.py).
 var DATA = 'cf-data-1';
@@ -59,6 +59,7 @@ var FILES = [
   'js/item-import.js',
   'js/monsters.js',
   'js/saved-enc.js',
+  'js/cond-timers.js',
   'js/encounter.js',
   'js/treasure.js',
   'js/generators.js',

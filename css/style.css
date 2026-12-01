@@ -5521,3 +5521,37 @@ button.pf-trait {
 .dm-ref h4:first-child {
   margin-top: 0.4rem;
 }
+
+/* timed conditions on a fighter (Encounters, js/cond-timers.js) */
+.enc-conds {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.enc-cond {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--soft);
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.enc-cond b {
+  color: var(--accent);
+}
+.enc-condbtn {
+  padding: 0.15rem 0.5rem;
+}
+.enc-condadd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.enc-condadd input {
+  width: 5.5rem;
+}

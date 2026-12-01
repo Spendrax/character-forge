@@ -580,6 +580,32 @@ function fakeGoogle(ctx, drive) {
       await p.ctx.close();
     });
 
+    await test('Encounters: a timed condition counts down each turn and ends', async function () {
+      var p = await page();
+      await p.evaluate(function () {
+        Forge.ui.section = 'encounters';
+        Forge.render();
+      });
+      await p.waitForSelector('[data-act=encAdd]');
+      await p.locator('[data-act=encAdd]').first().click();
+      await p.click('[data-act=encRun]');
+      var k = await p.evaluate(function () {
+        return Forge.store.encRun.list[0].k;
+      });
+      await p.click('[data-act=encCondOpen][data-v="' + k + '"]');
+      await p.selectOption('#cond-n-' + k, 'Poisoned');
+      await p.fill('#cond-r-' + k, '1');
+      await p.click('[data-act=encCondAdd]');
+      assert.ok(/Poisoned 1/.test(await text(p, '.enc-cond')));
+      var n = await p.evaluate(function () {
+        return Forge.store.encRun.list.length;
+      });
+      for (var i = 0; i < n; i++) await p.click('[data-act=encNext]'); // back to the first fighter's turn
+      assert.equal(await p.locator('.enc-cond').count(), 0, 'the condition ended');
+      assert.ok(/Poisoned ended/.test(await text(p, '.enc-run')));
+      await p.ctx.close();
+    });
+
     await test('Monsters: the list draws in parts, more on scroll, search starts over', async function () {
       var p = await page();
       await p.evaluate(function () {
