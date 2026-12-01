@@ -211,6 +211,73 @@ function gsGroups(q) {
       })
     );
   }
+  if (g === 'mm') {
+    if (gameReady('mm') && window.MM) {
+      // [name, …, text]: the text is the row's last field; meta is what's in between
+      var mmKind = function (id, label, list, meta) {
+        add(
+          id,
+          label,
+          gsPick(list || [], q, function (r) {
+            return r[0];
+          }).map(function (x) {
+            var r = x.e;
+            return {
+              k: id + ':' + x.i,
+              n: r[0],
+              meta: meta(r),
+              html: function () {
+                return '<p>' + esc(r[r.length - 1]) + '</p>';
+              }
+            };
+          })
+        );
+      };
+      mmKind('mmeff', 'Effects (powers)', MM.effects, function (r) {
+        return (
+          r[1] + ' · ' + r[2] + ' · ' + r[3] + ' · ' + r[4] + ' · ' + r[5] + ' pt' + (r[5] > 1 ? 's' : '') + ' per rank'
+        );
+      });
+      mmKind('mmext', 'Extras', MM.extras, function (r) {
+        return 'Extra · ' + (r[1] === 'flat' ? 'flat' : '+' + r[2][0] + ' per rank');
+      });
+      mmKind('mmflaw', 'Flaws', MM.flaws, function (r) {
+        return 'Flaw · ' + (r[1] === 'flat' ? 'flat' : r[2][0] + ' per rank');
+      });
+      mmKind('mmadv', 'Advantages', MM.advantages, function (r) {
+        return 'Advantage · ' + r[1];
+      });
+      mmKind('mmcond', 'Conditions', MM.conditions, function (r) {
+        return r[1] + ' condition';
+      });
+      add(
+        'mmfoe',
+        'Foes',
+        gsPick(window.MMFoes || [], q, function (f) {
+          return f.n;
+        }).map(function (x) {
+          var f = x.e;
+          return {
+            k: 'mmfoe:' + f.id,
+            n: f.n,
+            meta: 'PL ' + f.pl + ' · ' + f.kind + (f.minion ? ' · minion' : ''),
+            html: function () {
+              return (
+                '<p>' +
+                esc(f.about || '') +
+                '</p><div class="toolbar">' +
+                btn('section', 'Go to Foes', { v: 'mm-foes' }, 'btn small') +
+                '</div>'
+              );
+            }
+          };
+        })
+      );
+    } else {
+      groups.wait = true;
+      needGame('mm', requestRender);
+    }
+  }
   if (g === 'pf2' || g === 'sf2') {
     var V = gameReady(g) ? (g === 'sf2' ? SFV : PFV) : null,
       P = V && V.data && V.data();

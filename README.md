@@ -97,7 +97,7 @@ Each game with spells has a **Spells** section:
 
 ### Search, phone layout, colours
 
-- **Search** (🔎 at the top) finds a spell, feat, magic item, monster, condition, one of your characters or a page of the app, in the game you are in (Pathfinder and Starfinder: feats, spells, items, creatures, actions, conditions). A result opens in place; **Search the rule books** carries the words to the Books page, which searches the full texts. Code: `js/app/search.js`.
+- **Search** (🔎 at the top) finds a spell, feat, magic item, monster, condition, one of your characters or a page of the app, in the game you are in (Pathfinder and Starfinder: feats, spells, items, creatures, actions, conditions; M&M: effects, extras, flaws, advantages, conditions, foes; Shadowdark: characters and pages, as its rules text is not in the app). A result opens in place; **Search the rule books** carries the words to the Books page, which searches the full texts. Code: `js/app/search.js`.
 - **On a phone** the top bar is short (search, theme, undo, the games) and the sections sit in a bar at the bottom of the screen: the first four, the rest under **More**. On a computer they stay in the top bar.
 - **Each game has its own colour** (D&D red, Pathfinder teal, Starfinder indigo, M&M blue, Shadowdark black and white), in the light and dark themes: `:root[data-game=…]` in `css/style.css`.
 - A new page fades in and buttons answer a press; with the device's **reduce motion** setting on, nothing moves.

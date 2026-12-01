@@ -493,6 +493,11 @@ function fakeGoogle(ctx, drive) {
         }),
         'pf2'
       );
+      await p.click('[data-act=game][data-v=mm]');
+      await p.click('.top-search');
+      await p.fill('#q-gs', 'afflic');
+      await p.waitForSelector('.gs-group');
+      assert.ok(/Effects \(powers\)[\s\S]*Affliction/.test(await text(p, 'main')), 'M&M powers are searched');
       await p.ctx.close();
     });
 
