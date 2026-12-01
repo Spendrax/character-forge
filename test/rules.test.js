@@ -439,7 +439,7 @@ const sw = fs.readFileSync(path.join(__dirname, '../sw.js'), 'utf8');
 }
 
 { // books: the free rules load, and the Markdown reader handles headings, tables and quotes
-  require('../data/srd-book.js'); require('../js/books.js'); const B = globalThis.BooksUI, book = D.book || globalThis.DND.book;
+  require('../data/srd-book.js'); require('../js/books.js'); require('../js/books-read.js'); require('../js/books-actions.js'); const B = globalThis.BooksUI, book = D.book || globalThis.DND.book;
   assert.ok(book.chapters.length >= 10); const all = book.chapters.flatMap(c => c.parts); assert.ok(all.length > 90);
   assert.ok(all.some(p => /Grappling/.test(p.md))); assert.ok(all.some(p => p.t === 'Conditions'));
   const heads = [], h = B.md('# Title\n\n| A | B |\n|---|---|\n| 1 | **2** |\n\n> Quote *it*\n\n- one\n- two', heads);

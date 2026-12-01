@@ -321,7 +321,7 @@ Character Forge is an independent product published under the Shadowdark RPG Thi
 
 Plain JavaScript files loaded by `index.html` in order, no build step. Each file starts with a comment saying what it does.
 
-**Big pages in parts.** A game's screens are one function (`root.PF2UI = function (api) {…}`) whose helpers share names. When that grew past a few thousand lines it was cut into part files: each part registers `root.PF2UIParts.build = function (K) {…}`, starts by reading the shared names it uses (`var esc = K.esc, cur = K.cur…`), and puts its own functions on `K` at the end; the main file builds `K` and runs the parts in order. Inside a part, a function from another part is written `K.name(…)`.
+**Big pages in parts.** The same is done for `dm.js` (`dm-table.js`, `dm-play.js`, `dm-actions.js`), `sd.js` (`sd-spells.js`, `sd-sheet.js`, `sd-actions.js`) and `books.js` (`books-read.js`, `books-actions.js`). A game's screens are one function (`root.PF2UI = function (api) {…}`) whose helpers share names. When that grew past a few thousand lines it was cut into part files: each part registers `root.PF2UIParts.build = function (K) {…}`, starts by reading the shared names it uses (`var esc = K.esc, cur = K.cur…`), and puts its own functions on `K` at the end; the main file builds `K` and runs the parts in order. Inside a part, a function from another part is written `K.name(…)`.
 
 Pathfinder, M&M and Shadowdark (and the long D&D feature and spell texts) are not in `index.html`: `js/app/main.js` loads them the first time you switch to that game (`LAZY`, `needGame`), so a D&D player's phone reads about 0.5 MB less code. They are still in the offline copy (`sw.js`).
 
@@ -346,7 +346,8 @@ How a tap works: a button has `data-act="name"`, the click goes to `actions.name
 
 **Sections**, each a self-contained file that `main.js` connects (they receive `esc`, `btn`, `ui`, `store`… and return their page and actions):
 
-    rules.js          D&D rules engine: turns picks into a sheet (no page code; also runs in Node for tests)
+    rules.js          D&D rules engine: turns picks into a sheet (no page code; also runs in Node for tests);
+                      rules-derive.js holds the main derivation, rules-play.js trackers and rests
     monsters.js, encounter.js, treasure.js, generators.js, books.js, audio.js, dm.js (DM/GM page)
     pf2.js, pf2-ui.js, pf2-enc.js, pf2-import.js        Pathfinder 2e and Starfinder 2e (PF2UI.PF2 / PF2UI.SF2): rules, pages, encounters/treasure, import
     pf2-ui-build.js, -sheet.js, -gear.js, -rules.js, -actions.js   the parts of pf2-ui.js (see below)

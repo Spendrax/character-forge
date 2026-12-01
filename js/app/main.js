@@ -165,7 +165,7 @@ var LAZY = {
     'js/mm-enc-actions.js',
     'js/mm-enc.js'
   ],
-  sd: ['js/sd.js']
+  sd: ['js/sd.js', 'js/sd-spells.js', 'js/sd-sheet.js', 'js/sd-actions.js']
 };
 LAZY.sf2 = LAZY.pf2; // the same files (each is read once); Starfinder's data loads with its pages
 function merge(o) {

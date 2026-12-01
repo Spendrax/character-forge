@@ -3,7 +3,7 @@
 // page then offers "Update now" (js/boot.js), which switches to it and reloads. Until then the old copy keeps
 // serving, so the page never mixes files from two versions.
 // Bump VERSION whenever any file changes, or the change never reaches installed apps.
-var VERSION = 'cf-157';
+var VERSION = 'cf-158';
 // The big Pathfinder and Starfinder rules files (data/pf2, data/sf2: about 20 MB) are kept in their own copy, so an
 // app update doesn't download them again. Bump DATA only when those files change (tools/pf2-build.py, sf2-build.py).
 var DATA = 'cf-data-1';
@@ -42,6 +42,8 @@ var FILES = [
   'js/dice3d.js',
   'js/ai.js',
   'js/rules.js',
+  'js/rules-derive.js',
+  'js/rules-play.js',
   'js/avatar.js',
   'js/sqlite-read.js',
   'js/import-5e.js',
@@ -64,6 +66,9 @@ var FILES = [
   'js/treasure.js',
   'js/generators.js',
   'js/dm.js',
+  'js/dm-table.js',
+  'js/dm-play.js',
+  'js/dm-actions.js',
   'data/mm.js',
   'js/mm-ui-build.js',
   'js/mm-ui-sheet.js',
@@ -71,6 +76,9 @@ var FILES = [
   'js/mm-ui-helper.js',
   'js/mm.js',
   'js/sd.js',
+  'js/sd-spells.js',
+  'js/sd-sheet.js',
+  'js/sd-actions.js',
   'js/mm-foes.js',
   'js/mm-enc-build.js',
   'js/mm-enc-party.js',
@@ -212,6 +220,8 @@ var FILES = [
   'sounds/weird_08.mp3',
   'sounds/weird_09.mp3',
   'js/books.js',
+  'js/books-read.js',
+  'js/books-actions.js',
   'data/monsters.js',
   'data/srd-book.js',
   'js/boot.js',
