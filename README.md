@@ -81,6 +81,12 @@ If you changed which files the page loads, add them to the list in `sw.js` and b
 
 **Tags on your playlists (Audio).** Each playlist you add can have tags ("creepy, tavern, rain"): when adding it, or later with 🏷 Tags. Your tags show above the list; tap one to see every playlist of yours that has it, wherever you put it. The Find box matches your playlists' names and tags too. Code: `js/audio-tags.js`.
 
+### Your own spells, magic items and feats
+
+**Your own** (in More, or *+ Your own spell* on Spells and *+ Your own magic item* on Magic items) makes up spells, magic items and feats. They join the game's lists marked Homebrew: a spell goes on the class lists you tick, so the builder offers it; feats show with the others; items show on Magic items with their text. The Homebrew source filter hides them. Kept with your characters (`store.homebrew`), in backups and Undo. Code: `js/app/homebrew.js`. Your own monsters are made on the Monsters page.
+
+**Timed conditions (Encounters).** While a fight runs, *+ Condition* puts a condition on a fighter, with a number of rounds if you want (1 minute = 10). It counts down when that fighter's turn starts and goes away at 0; players see the conditions in the turn order on their phones. Code: `js/cond-timers.js`.
+
 ### Spells
 
 Each game with spells has a **Spells** section:

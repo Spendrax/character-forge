@@ -5555,3 +5555,30 @@ button.pf-trait {
 .enc-condadd input {
   width: 5.5rem;
 }
+
+/* Your own: spells, magic items, feats (js/app/homebrew.js) */
+.hb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0 0.8rem;
+}
+.hb-f input,
+.hb-f select,
+.hb-form textarea {
+  width: 100%;
+}
+.hb-checks,
+.hb-classes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.4rem 0;
+}
+.hb-classes {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.7rem;
+}
+.hb-row .toolbar {
+  margin: 0;
+}

@@ -606,6 +606,26 @@ function fakeGoogle(ctx, drive) {
       await p.ctx.close();
     });
 
+    await test('Your own: a homebrew spell joins the spell lists and the Spells page, and stays after a reload', async function () {
+      var p = await page();
+      await p.click('.sections [data-v=spells]');
+      await p.click('[data-act=hbGo]');
+      await p.fill('#hb-name', 'Frost Lance');
+      await p.selectOption('#hb-level', '2');
+      await p.check('[data-hb="cls:wizard"]');
+      await p.fill('#hb-text', 'A lance of ice: 3d8 cold damage.');
+      await p.click('[data-act=hbSave]');
+      await p.waitForTimeout(700); // saved
+      await p.reload();
+      await p.waitForSelector('.hub');
+      var got = await p.evaluate(function () {
+        var s = D.findSpell('frost lance');
+        return [s && s.tag, D.spellLists.wizard.indexOf('Frost Lance') >= 0, R.spellText('Frost Lance')];
+      });
+      assert.deepEqual(got, ['homebrew', true, 'A lance of ice: 3d8 cold damage.']);
+      await p.ctx.close();
+    });
+
     await test('Monsters: the list draws in parts, more on scroll, search starts over', async function () {
       var p = await page();
       await p.evaluate(function () {

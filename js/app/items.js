@@ -75,6 +75,9 @@ function itemDescHtml(it, readOnly) {
       (window.DMUI ? DMUI.button(it.n, srd) : '') +
       '</div>'
     );
+  var own = it.k === 'magic' && hbItemText(it.n);
+  if (own)
+    return '<div class="item-desc">' + BOOKS_MD(own) + '<p class="small muted">Your own item (Homebrew).</p></div>';
   var mine = !it.desc && window.ItemTexts && ItemTexts.get(it.n);
   if (mine)
     return (
@@ -136,7 +139,9 @@ function allMagic() {
 function itemImportBar() {
   var nImp = window.ItemTexts ? ItemTexts.list().length : 0;
   return (
-    '<div class="toolbar"><label class="btn small' +
+    '<div class="toolbar">' +
+    (ui.section === 'items' ? btn('hbGo', '+ Your own magic item', { v: 'items' }, 'btn small') : '') +
+    '<label class="btn small' +
     (ui.section === 'items' ? ' primary' : '') +
     '">Import item texts<input type="file" id="itemTextFile" multiple accept=".md,.markdown,.txt,.json,.zip" hidden></label>' +
     (nImp

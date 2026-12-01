@@ -201,6 +201,7 @@ function useStore(s) {
   if (!store.chars.length) store.chars.push(R.newChar());
   if (!byId(store.current)) store.current = store.chars[0].id;
   ch = byId(store.current);
+  if (typeof hbApply === 'function') hbApply(); // your own spells, items and feats (js/app/homebrew.js)
 }
 var failShown = 0;
 function saveFailed() {
@@ -250,7 +251,8 @@ function snapshot() {
     mm: store.mm || null,
     pf2: store.pf2 || null,
     sf2: store.sf2 || null,
-    sd: store.sd || null
+    sd: store.sd || null,
+    homebrew: store.homebrew || null
   });
 }
 function remember() {
@@ -270,6 +272,8 @@ function restore(snap) {
   if (o.pf2) store.pf2 = o.pf2;
   if (o.sf2) store.sf2 = o.sf2;
   if (o.sd) store.sd = o.sd;
+  if (o.homebrew) store.homebrew = o.homebrew;
+  if (typeof hbApply === 'function') hbApply();
   lastSnap = snapshot();
   ui.confirmDelete = false;
   ui.import5e = null;

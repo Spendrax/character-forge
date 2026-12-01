@@ -66,6 +66,7 @@ function gsPages() {
             ['treasure', 'Treasure'],
             ['gen', 'Generators: NPCs, taverns, shops'],
             ['items', 'Magic items'],
+            ['homebrew', 'Your own spells, magic items and feats'],
             ['books', 'Books'],
             ['audio', 'Audio: music and sounds'],
             ['rules', 'House rules'],

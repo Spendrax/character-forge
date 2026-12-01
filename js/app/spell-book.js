@@ -81,7 +81,9 @@ function spellBookPage() {
   var h =
     '<main class="mon-main sb"><h2>Spells</h2><p class="muted">' +
     Object.keys(D.spells).length +
-    ' spells. Tap one to read it and to give it to a character.</p>' +
+    ' spells. Tap one to read it and to give it to a character. ' +
+    btn('hbGo', '+ Your own spell', { v: 'spells' }, 'linkbtn') +
+    '</p>' +
     '<div class="panel"><div class="toolbar">' +
     search('sb', 'Search spells…') +
     sbSelect('lvl', 'Any level', levels) +
@@ -134,7 +136,8 @@ function spellBookPage() {
             ' · ' +
             s.range +
             (s.conc ? ' · concentration' : '') +
-            (s.ritual ? ' · ritual' : '')
+            (s.ritual ? ' · ritual' : '') +
+            (s.tag === 'homebrew' ? ' · your own' : '')
         ) +
         '</span></button>' +
         (open ? '<div class="gs-detail">' + sbDetail(s, to) + '</div>' : '') +

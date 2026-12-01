@@ -181,6 +181,7 @@ document.addEventListener('input', function (e) {
       return t.getAttribute(n);
     };
   if (TP.onInput(t)) return;
+  if (hbInput(t)) return; // Your own: the form's boxes (js/app/homebrew.js)
   if (PT.onInput(t)) return;
   if (t.getAttribute('data-lvl')) return lvlInput(t, false);
   if (t.getAttribute('data-compnew')) {
@@ -344,6 +345,7 @@ document.addEventListener('change', function (e) {
       return t.getAttribute(n);
     };
   if (t.id === 'bookFile') return BOOKS.importFile(t);
+  if (hbInput(t)) return;
   if (t.getAttribute && t.getAttribute('data-lvl')) return lvlInput(t, true);
   if (t.id === 'buFile') return BKP.readFile(t);
   if (t.getAttribute && sbChange(t)) return render(); // the Spells page's filters (js/app/spell-book.js)

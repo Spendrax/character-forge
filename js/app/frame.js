@@ -541,6 +541,7 @@ function sectionNav() {
               ['spells', 'Spells', 'wand'],
               ['books', 'Books', 'book'],
               ['items', 'Magic items', 'potion'],
+              ['homebrew', 'Your own', 'scroll'],
               ['audio', 'Audio', 'lute'],
               ['rules', 'House rules', 'scroll']
             ];
@@ -834,11 +835,13 @@ function renderSection(fid, pos) {
                                         ? rulesHtml()
                                         : ui.section === 'search'
                                           ? searchPage()
-                                          : ui.section === 'spells'
-                                            ? spellBookPage()
-                                            : ui.section === 'backup'
-                                              ? BKP.html()
-                                              : homeHtml();
+                                          : ui.section === 'homebrew'
+                                            ? homebrewPage()
+                                            : ui.section === 'spells'
+                                              ? spellBookPage()
+                                              : ui.section === 'backup'
+                                                ? BKP.html()
+                                                : homeHtml();
   setApp(
     top +
       installHelpHtml() +
@@ -926,10 +929,12 @@ function renderSection(fid, pos) {
                                           ? 'House rules'
                                           : ui.section === 'search'
                                             ? 'Search'
-                                            : ui.section === 'spells'
-                                              ? 'Spells'
-                                              : ui.section === 'backup'
-                                                ? 'Backup'
-                                                : 'Home') + ' — Character Forge';
+                                            : ui.section === 'homebrew'
+                                              ? 'Your own'
+                                              : ui.section === 'spells'
+                                                ? 'Spells'
+                                                : ui.section === 'backup'
+                                                  ? 'Backup'
+                                                  : 'Home') + ' — Character Forge';
   saveNow();
 }
