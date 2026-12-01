@@ -5591,3 +5591,23 @@ input[type='checkbox'] {
   vertical-align: -0.2rem;
   flex-shrink: 0;
 }
+
+/* ---------- the same look in every game ---------- */
+/* fields side by side in a row: the row's gap spaces them (no double margin when a phone stacks them) */
+.row > .field {
+  margin: 0;
+}
+.row:has(> .field) {
+  margin: 0.6rem 0;
+}
+/* the character bar above a sheet (Shadowdark, M&M): the list wide, the buttons small, as few lines as possible */
+.mm-top {
+  gap: 0.35rem;
+}
+.mm-top select {
+  flex: 1 1 9rem;
+  max-width: 16rem;
+}
+.mm-top .btn.small {
+  padding: 0.3rem 0.6rem;
+}
