@@ -3,7 +3,7 @@
 // page then offers "Update now" (js/boot.js), which switches to it and reloads. Until then the old copy keeps
 // serving, so the page never mixes files from two versions.
 // Bump VERSION whenever any file changes, or the change never reaches installed apps.
-var VERSION = 'cf-162';
+var VERSION = 'cf-163';
 // The big Pathfinder and Starfinder rules files (data/pf2, data/sf2: about 20 MB) are kept in their own copy, so an
 // app update doesn't download them again. Bump DATA only when those files change (tools/pf2-build.py, sf2-build.py).
 var DATA = 'cf-data-1';
@@ -19,8 +19,8 @@ var FILES = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'icons/favicon-32.png',
-  'icons/apple-touch-icon.png',
+  'icons/favicon-32-anvil.png',
+  'icons/apple-touch-icon-anvil.png',
   'css/style.css',
   'data/equipment.js',
   'data/classes.js',
@@ -248,9 +248,9 @@ var FILES = [
   'js/app/levelup.js',
   'js/app/events.js',
   'js/app/main.js',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-512.png'
+  'icons/icon-192-anvil.png',
+  'icons/icon-512-anvil.png',
+  'icons/maskable-512-anvil.png'
 ];
 
 self.addEventListener('install', function (e) {
