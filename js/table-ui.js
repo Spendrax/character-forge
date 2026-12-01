@@ -650,6 +650,7 @@
           '</b>' +
           (l.done ? ' <span class="small good">✓ done</span>' : '') +
           (l.text ? '<div class="small">' + para(l.text) + '</div>' : '') +
+          (api.noteFrom ? btn('tpLoreNote', '📝 Note it', { v: l.name }, 'btn small') : '') +
           '</div></div>'
         );
       };
@@ -718,6 +719,13 @@
       root.Table.ackGift(j.code, j.id, j.token, gid).catch(function () {});
     }
     var actions = {
+      // a person or quest the DM shared: start a note about it in your journal (Notes), title and category filled in
+      tpLoreNote: function (v) {
+        var l = ((U.st && U.st.lore) || []).filter(function (x) {
+          return x.name === v;
+        })[0];
+        if (l) api.noteFrom(l.name, l.kind === 'quest' ? 'Quests' : 'People', l.text || '');
+      },
       tpJoin: function () {
         var code = String(val('tp-code', 'code') || '').trim(),
           key = W.key;

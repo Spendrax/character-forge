@@ -269,7 +269,7 @@ function stepEquipment() {
     btn('addArmor', '+ Add your own armor') +
     '</div></div>';
   h +=
-    '<div class="panel"><h3>Weapons</h3><div class="row"><select id="addWeapon" data-addweapon="1"><option value="">Add a weapon…</option>' +
+    '<div class="panel"><h3>Weapons</h3><div class="row"><select id="addWeapon" data-addweapon="1" aria-label="Add a weapon"><option value="">Add a weapon…</option>' +
     ['Simple Melee', 'Simple Ranged', 'Martial Melee', 'Martial Ranged']
       .map(function (cat) {
         return (

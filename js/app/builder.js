@@ -214,7 +214,9 @@ function stepClass() {
         e.id +
         '" data-clslevel="' +
         e.id +
-        '" value="' +
+        '" aria-label="' +
+        esc(e.cls.name) +
+        ' level" value="' +
         e.level +
         '">' +
         (E.length === 1
@@ -454,6 +456,8 @@ function stepAbilities() {
         input =
           '<select data-base="' +
           a +
+          '" aria-label="' +
+          D.abilityNames[a] +
           '">' +
           D.standardArray
             .map(function (v) {
@@ -477,6 +481,8 @@ function stepAbilities() {
           a +
           '" data-base="' +
           a +
+          '" aria-label="' +
+          D.abilityNames[a] +
           '" value="' +
           ch.base[a] +
           '">';

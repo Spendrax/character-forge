@@ -24,6 +24,8 @@ function choiceHtml(c) {
     body =
       '<select data-pick="' +
       esc(c.key) +
+      '" aria-label="' +
+      esc(c.label || 'Choice') +
       '"><option value="">— choose —</option>' +
       c.options
         .map(function (o) {

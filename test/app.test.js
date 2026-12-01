@@ -740,6 +740,42 @@ function fakeGoogle(ctx, drive) {
         await pl.ctx.close();
       });
 
+    if (peer)
+      await test('the DM’s table (D&D): a person the DM shows becomes a note on the player’s phone', async function () {
+        var dm = await page(1100),
+          pl = await page();
+        await dm.click('.hub-item[data-v=dm]');
+        await dm.click('[data-act=dmOpen]');
+        await dm.waitForSelector('.tbl-code', { timeout: 8000 });
+        var code = (await text(dm, '.tbl-code')).trim();
+        await dm.click('[data-act=dmTab][data-v=story]');
+        await dm.click('[data-act=dmLoreAdd][data-v=npc]');
+        await dm.fill('#dm-l-name', 'Captain Varo');
+        await dm.fill('#dm-l-text', 'Harbour master, owes the party a favour.');
+        await dm.click('[data-act=dmLoreDone]');
+        await dm.click('[data-act=dmLoreShow]');
+        await pl.evaluate(function () {
+          Forge.store.chars[0].name = 'Mira';
+          Forge.ui.section = 'chars';
+          Forge.ui.mode = 'play';
+          Forge.ui.step = 'play';
+          Forge.render();
+        });
+        await pl.fill('#tp-code', code);
+        await pl.click('[data-act=tpJoin]');
+        await pl.waitForSelector('[data-act=tpLoreNote]', { state: 'attached', timeout: 8000 });
+        await pl.evaluate(function () {
+          document.querySelector('[data-act=tpLoreNote]').click();
+        });
+        var n = await pl.evaluate(function () {
+          var c = Forge.store.chars[0];
+          return [Forge.ui.step, c.notes.draftTitle, c.notes.draftCat, c.notes.session];
+        });
+        assert.deepEqual(n, ['notes', 'Captain Varo', 'People', 'Harbour master, owes the party a favour.']);
+        await dm.ctx.close();
+        await pl.ctx.close();
+      });
+
     await test('no errors on any page', async function () {
       assert.deepEqual(errors, []);
     });

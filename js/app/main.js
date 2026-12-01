@@ -104,6 +104,16 @@ var TP = window.TablePanel({
   },
   render: function () {
     render();
+  },
+  // a person or quest from the table: a note started in the character's journal (Notes)
+  noteFrom: function (title, cat, text) {
+    ch.notes = ch.notes || {};
+    ch.notes.draftTitle = title;
+    ch.notes.draftCat = cat;
+    if (!String(ch.notes.session || '').trim()) ch.notes.session = text;
+    ui.mode = 'play';
+    ui.step = 'notes';
+    window.scrollTo(0, 0);
   }
 });
 Object.keys(TP.actions).forEach(function (k) {

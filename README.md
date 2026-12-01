@@ -81,6 +81,8 @@ If you changed which files the page loads, add them to the list in `sw.js` and b
 
 **Tags on your playlists (Audio).** Each playlist you add can have tags ("creepy, tavern, rain"): when adding it, or later with 🏷 Tags. Your tags show above the list; tap one to see every playlist of yours that has it, wherever you put it. The Find box matches your playlists' names and tags too. Code: `js/audio-tags.js`.
 
+**People and quests into notes.** On a player's Session page, each person or quest the DM shows has **📝 Note it**: it starts a note in the character's Notes with the name as the title, the category (People or Quests) and what the DM wrote.
+
 ### Your own spells, magic items and feats
 
 **Your own** (in More, or *+ Your own spell* on Spells and *+ Your own magic item* on Magic items) makes up spells, magic items and feats. They join the game's lists marked Homebrew: a spell goes on the class lists you tick, so the builder offers it; feats show with the others; items show on Magic items with their text. The Homebrew source filter hides them. Kept with your characters (`store.homebrew`), in backups and Undo. Code: `js/app/homebrew.js`. Your own monsters are made on the Monsters page.
